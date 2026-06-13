@@ -1,0 +1,8 @@
+samples:
+  - name: sample1
+    path: /path/to/project/sample1/collapsed
+  - name: sample2
+    path: /path/to/project/sample2/collapsed
+  - name: sample3
+    path: /path/to/project/sample3/collapsed
+

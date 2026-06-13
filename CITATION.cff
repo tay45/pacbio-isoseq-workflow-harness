@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "n2n-harness-pacbio-isoseq"
+message: "If you use this research-use harness, please cite the harness and the underlying tools used in your analysis."
+type: software
+authors:
+  - name: "n2n Genomics"
+repository-code: "https://github.com/n2n-genomics/n2n-harness-pacbio-isoseq"
+license: MIT
+keywords:
+  - PacBio
+  - Iso-Seq
+  - Kinnex
+  - SQANTI3
+  - Pigeon
+  - cDNA_Cupcake
+

@@ -1,0 +1,28 @@
+name: n2n-harness-pacbio-isoseq
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - python>=3.10
+  - pyyaml
+  - samtools
+  - pbmm2
+  - lima
+  - isoseq3
+  - pip
+  - pip:
+      - pandas
+# Notes:
+# - PacBio SMRT Link command-line tools, Pigeon, SQANTI3, and cDNA_Cupcake
+#   may require manual or platform-specific installation depending on your
+#   compute environment.
+# - Validate exact tool availability with:
+#   skera --version
+#   lima --version
+#   isoseq --version
+#   pigeon --version
+#   pbmm2 --version
+#   sqanti3_qc.py --help
+#   chain_samples.py --help
+

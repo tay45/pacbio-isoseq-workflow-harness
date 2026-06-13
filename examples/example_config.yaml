@@ -1,0 +1,55 @@
+project:
+  name: example_isoseq_project
+  mode: conventional_isoseq
+  output_dir: /path/to/project/results
+  threads: 8
+
+inputs:
+  hifi_bam: /path/to/project/input.hifi.bam
+  fragment_adapters: /path/to/project/fragment_adapters.fasta
+  cdna_primers: /path/to/project/cdna_primers.fasta
+  reference_fasta: /path/to/project/reference.fa
+  annotation_gtf: /path/to/project/annotation.gtf
+
+isoseq:
+  run_skera_split: false
+  require_polya: true
+  do_not_collapse_extra_5_exons: true
+  min_aln_coverage: 0.99
+  min_aln_identity: 0.95
+  max_fuzzy_junction: 5
+  min_gap_comp_id_perc: 95.0
+  min_length: 50
+  output_prefix: isoseq
+
+pigeon:
+  run_prepare: true
+  run_classify: true
+  run_filter: true
+  run_report: true
+
+sqanti3:
+  run_sqanti3: true
+  input_gtf: /path/to/project/results/isoseq.lima.refine.cluster2.mapped.collapse_isoforms.gff
+  abundance: /path/to/project/results/isoseq.lima.refine.cluster2.mapped.collapse_isoforms.abundance.txt
+  ref_gtf: /path/to/project/reference_annotation.gtf
+  ref_genome: /path/to/project/reference_genome.fa
+  tappAS: /path/to/project/tappAS_annotation.gff3
+  cage_peak: /path/to/project/cage_peaks.bed
+  polya_peak: /path/to/project/polyA_peaks.bed
+  polya_motif: /path/to/project/polyA_motif.txt
+  coverage: /path/to/project/coverage.bam
+  short_reads: /path/to/project/short_reads.fofn
+  out_name: sqanti3
+  chunks: 1
+  run_ml_filter: false
+  run_rescue: false
+
+chain:
+  run_chain: false
+  samples_config: /path/to/project/samples.yaml
+  output_config: sample.config
+  chain_mode: count_fl
+  extra_args:
+    - --dun-merge-5-shorter
+

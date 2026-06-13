@@ -1,0 +1,69 @@
+project:
+  name: example_isoseq_project
+  mode: conventional_isoseq
+  output_dir: /path/to/output
+  threads: 8
+
+inputs:
+  hifi_bam: /path/to/input.hifi.bam
+  fragment_adapters: /path/to/fragment_adapters.fasta
+  cdna_primers: /path/to/cdna_primers.fasta
+  reference_fasta: /path/to/reference.fa
+  annotation_gtf: /path/to/annotation.gtf
+
+isoseq:
+  run_skera_split: false
+  require_polya: true
+  do_not_collapse_extra_5_exons: true
+  min_aln_coverage: 0.99
+  min_aln_identity: 0.95
+  max_fuzzy_junction: 5
+  min_gap_comp_id_perc: 95.0
+  min_length: 50
+  output_prefix: isoseq
+
+pigeon:
+  run_prepare: true
+  run_classify: true
+  run_filter: true
+  run_report: true
+
+sqanti3:
+  run_sqanti3: false
+  input_gtf: /path/to/collapsed.gtf
+  abundance: /path/to/collapsed.abundance.txt
+  ref_gtf: /path/to/reference_annotation.gtf
+  ref_genome: /path/to/reference_genome.fa
+  tappAS: /path/to/tappAS_annotation.gff3
+  cage_peak: /path/to/cage_peaks.bed
+  polya_peak: /path/to/polyA_peaks.bed
+  polya_motif: /path/to/polyA_motif.txt
+  coverage: /path/to/coverage.bam
+  short_reads: /path/to/short_reads.fofn
+  out_name: sqanti3
+  chunks: 1
+  run_ml_filter: false
+  percent_training: 0.8
+  tp: null
+  tn: null
+  threshold: 0.7
+  force_fsm_in: true
+  remove_columns: null
+  intrapriming: 60
+  filter_mono_exonic: true
+  max_class_size: 3000
+  intermediate_files: false
+  run_rescue: false
+  ref_classif: /path/to/reference_classification.txt
+  rescue_mono_exonic: fsm
+  mode: automatic
+  randomforest: /path/to/randomforest.RData
+
+chain:
+  run_chain: false
+  samples_config: /path/to/samples.yaml
+  output_config: sample.config
+  chain_mode: count_fl
+  extra_args:
+    - --dun-merge-5-shorter
+

@@ -1,0 +1,8 @@
+# Example module environment.
+# Replace these commands with the module names used in your own Linux/HPC environment.
+
+module load smrtlink/13.1
+module load samtools
+module load cDNA_Cupcake
+module load SQANTI3/5.2.2
+
